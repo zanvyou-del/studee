@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studee — Cozy Academic Task & Deadline Planner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F4836'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23FAF7F0' font-family='Georgia,serif' font-size='36' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen antialiased selection:bg-[#2F4836] selection:text-[#FAF7F0]">
+
+  <div id="auth-view" class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-hidden" style="background: radial-gradient(circle at top left, #DCE5D0 0%, #E4E8DC 45%, #D4DEC8 100%);">
+    <div class="w-full max-w-4xl bg-[#FAF7F0] rounded-[28px] border-2 border-[#DFD7C2] shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <div class="lg:col-span-5 bg-[#2F4836] text-[#FAF7F0] p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+        <svg class="absolute bottom-0 left-0 w-full opacity-20 pointer-events-none" viewBox="0 0 400 180" fill="none">
+          <path d="M0 120 Q100 70 200 120 T400 110 L400 180 L0 180 Z" fill="#8FB399"/>
+          <circle cx="70" cy="95" r="24" fill="#A5C9AF"/>
+          <circle cx="320" cy="90" r="30" fill="#A5C9AF"/>
+        </svg>
+
+        <div>
+          <div class="wooden-plaque px-5 py-3 text-center inline-block mb-6">
+            <span class="block text-[10px] uppercase tracking-widest text-[#F7E5C8] font-semibold">Academic Planner</span>
+            <h1 class="font-display text-2xl font-bold text-[#FFFDF8] tracking-wide flex items-center justify-center gap-2">
+              <svg class="w-5 h-5 text-[#D8E8C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              <span>Studee</span>
+            </h1>
+          </div>
+
+          <h2 class="font-display text-2xl sm:text-3xl font-bold leading-snug mb-3 text-[#F6F3EA]">
+            Kelola Tugas Kuliah Tanpa Drama Deadline.
+          </h2>
+          <p class="text-sm text-[#C8D6C9] leading-relaxed">
+            Ruang belajar digital yang tenang & terorganisir untuk mahasiswa. Catat tugas, pantau tenggat waktu, dan selesaikan target semestermu langkah demi langkah.
+          </p>
+        </div>
+
+        <div class="mt-8 bg-[#24392A]/90 border border-[#486951] rounded-2xl p-4 relative z-10">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#E9DFC8] text-[#2F4836] flex items-center justify-center font-display font-bold text-base shrink-0 shadow-inner">
+              PH
+            </div>
+            <div>
+              <p class="text-xs font-bold text-[#E9DFC8] uppercase tracking-wider mb-1">Prof. Hoot — Study Guide</p>
+              <p class="text-xs text-[#D6E2D7] leading-relaxed">
+                "Mencicil tugas 30 menit hari ini jauh lebih tenang daripada begadang 5 jam sebelum deadline!"
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
+        <div class="flex flex-wrap bg-[#EFE9DA] p-1.5 rounded-2xl mb-6 w-fit gap-1">
+          <button id="tab-login" onclick="switchAuthMode('login')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#2F4836] text-[#FAF7F0] shadow-sm transition">
+            Masuk (Sign In)
+          </button>
+          <button id="tab-register" onclick="switchAuthMode('register')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#5C695D] hover:text-[#2F4836] transition">
+            Daftar Baru
+          </button>
+          <button id="tab-forgot" onclick="switchAuthMode('forgot')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#5C695D] hover:text-[#2F4836] transition">
+            Lupa Sandi
+          </button>
+        </div>
+
+        <div class="mb-5">
+          <h3 id="auth-heading" class="font-display text-2xl font-bold text-[#2A362B]">Selamat Datang Kembali!</h3>
+          <p id="auth-sub" class="text-sm text-[#687569] mt-1">Masuk menggunakan akun mahasiswa untuk mengakses dashboard tugasmu.</p>
+        </div>
+
+        <div id="auth-alert" class="hidden mb-4 px-4 py-3 rounded-2xl text-xs font-bold border"></div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+
+          <div id="register-avatar-group" class="hidden">
+            <label class="block text-xs font-bold text-[#445245] uppercase tracking-wider mb-1.5">Kustom Karakter Avatar Mahasiswa</label>
+            <div id="auth-avatar-picker" class="bg-white border border-[#DCD4C0] rounded-2xl p-3.5"></div>
+          </div>
+
+          <div id="register-name-group" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#445245] uppercase tracking-wider mb-1.5">Nama Lengkap *</label>
+              <input type="text" id="auth-name" placeholder="Contoh: sweetie. pink" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836] focus:ring-2 focus:ring-[#2F4836]/15 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#445245] uppercase tracking-wider mb-1.5">NIM / ID Mahasiswa *</label>
+              <input type="text" id="auth-nim" placeholder="Contoh: 2602148910" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836] focus:ring-2 focus:ring-[#2F4836]/15 transition" />
+            </div>
+          </div>
+
+          <div id="register-major-group" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#445245] uppercase tracking-wider mb-1.5">Universitas / Kampus</label>
+              <input type="text" id="auth-university" placeholder="BINUS University Medan" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836] focus:ring-2 focus:ring-[#2F4836]/15 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#445245] uppercase tracking-wider mb-1.5">Program Studi & Semester</label>
+              <input type="text" id="auth-major" placeholder="Sistem Informasi • Sem. 5" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836] focus:ring-2 focus:ring-[#2F4836]/15 transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#445245] uppercase tracking-wider mb-1.5">Email Kampus / Akun Terdaftar</label>
+            <input type="email" id="auth-email" required value="sweetie.pink@binus.ac.id" placeholder="nama@binus.ac.id" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836] focus:ring-2 focus:ring-[#2F4836]/15 transition" />
+          </div>
+
+          <div id="password-field-group">
+            <div class="flex justify-between items-center mb-1.5">
+              <label id="auth-password-label" class="block text-xs font-bold text-[#445245] uppercase tracking-wider">Kata Sandi</label>
+              <button type="button" onclick="switchAuthMode('forgot')" class="text-xs text-[#567D60] font-semibold hover:underline">Lupa sandi?</button>
+            </div>
+            <input type="password" id="auth-password" required value="studee2026" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836] focus:ring-2 focus:ring-[#2F4836]/15 transition" />
+          </div>
+
+          <div id="confirm-password-group" class="hidden">
+            <label class="block text-xs font-bold text-[#445245] uppercase tracking-wider mb-1.5">Konfirmasi Kata Sandi Baru</label>
+            <input type="password" id="auth-confirm-password" placeholder="Ulangi kata sandi baru" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836] focus:ring-2 focus:ring-[#2F4836]/15 transition" />
+          </div>
+
+          <div id="remember-row" class="flex items-center justify-between pt-1">
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-[#5A675B]">
+              <input type="checkbox" id="auth-remember" checked class="w-4 h-4 rounded accent-[#2F4836]" />
+              Ingat sesi akun saya di perangkat ini
+            </label>
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl bg-[#2F4836] hover:bg-[#24392A] text-[#FAF7F0] font-bold text-sm shadow-lg shadow-[#2F4836]/20 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Masuk ke Dashboard Studee</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-[#E8E1CF] flex flex-wrap items-center justify-between gap-2 text-xs text-[#687569]">
+          <span id="auth-sync-label">Multi-Account Auth • Firebase / Local Sync</span>
+          <button type="button" onclick="quickDemoLogin()" class="text-[#2F4836] font-bold underline hover:text-[#567D60]">
+            Masuk Akun Demo (sweetie. pink)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-view" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <div class="lg:hidden bg-[#2F4836] text-[#FAF7F0] px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-[#3E5E47] text-white" aria-label="Buka Menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="font-display font-bold text-lg">Studee</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="setActiveNav('account')" class="w-8 h-8 rounded-full bg-[#E9DFC8] text-[#2F4836] flex items-center justify-center text-xs font-extrabold shadow" title="Akun & Profil">
+          <span id="mobile-header-avatar">SP</span>
+        </button>
+        <button onclick="openTaskModal()" class="px-3.5 py-2 rounded-xl bg-[#E9DFC8] text-[#2F4836] text-xs font-extrabold shadow">
+          + Tugas
+        </button>
+      </div>
+    </div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#2F4836] text-[#FAF7F0] flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 shrink-0 shadow-xl lg:shadow-none">
+      <div>
+        <div class="wooden-plaque py-3.5 px-4 text-center mb-5">
+          <p class="text-[10px] uppercase tracking-[0.18em] text-[#F5E3C6] font-semibold">Student Workspace</p>
+          <h1 class="font-display text-2xl font-bold text-white tracking-wide mt-0.5 flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-[#E8F3DC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <span>Studee</span>
+          </h1>
+        </div>
+
+        <button onclick="setActiveNav('account')" class="w-full mb-5 p-3 rounded-2xl bg-[#24382A] hover:bg-[#1E3023] border border-[#486850] flex items-center gap-3 text-left transition cursor-pointer group">
+          <div id="sidebar-user-avatar" class="w-10 h-10 rounded-2xl bg-[#E9DFC8] text-[#2F4836] flex items-center justify-center text-xs font-extrabold shrink-0 shadow">
+            SP
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-user-name" class="text-xs font-extrabold text-[#FAF7F0] truncate group-hover:text-[#F5E3C6]">sweetie. pink</p>
+            <p id="sidebar-user-nim" class="text-[10px] text-[#A8C0AC] truncate">NIM: 2602148910</p>
+          </div>
+          <span class="text-xs text-[#A8C0AC] group-hover:translate-x-0.5 transition">›</span>
+        </button>
+
+        <nav class="space-y-1.5" id="sidebar-nav">
+          <button onclick="setActiveNav('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold bg-[#FAF7F0] text-[#2F4836] shadow-sm transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button onclick="setActiveNav('tasks')" data-nav="tasks" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#D6E2D7] hover:bg-[#3E5E47] transition">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+              <span>Semua Tugas</span>
+            </div>
+            <span id="sidebar-pending-badge" class="px-2 py-0.5 text-xs rounded-full bg-[#D98A5C] text-white font-bold">0</span>
+          </button>
+          <button onclick="setActiveNav('calendar')" data-nav="calendar" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-[#D6E2D7] hover:bg-[#3E5E47] transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span>Kalender Deadline</span>
+          </button>
+          <button onclick="setActiveNav('courses')" data-nav="courses" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-[#D6E2D7] hover:bg-[#3E5E47] transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Mata Kuliah</span>
+          </button>
+          <button onclick="setActiveNav('account')" data-nav="account" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-[#D6E2D7] hover:bg-[#3E5E47] transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            <span>Akun & Profil</span>
+          </button>
+        </nav>
+
+        <div class="mt-5">
+          <button onclick="openTaskModal()" class="w-full py-3 px-4 rounded-2xl bg-[#E9DFC8] hover:bg-[#F5EEDB] text-[#2F4836] font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+            <span class="text-lg leading-none">+</span>
+            <span>Tambah Tugas Baru</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-3">
+        <div class="bg-[#24382A] border border-[#486850] rounded-2xl p-4 relative">
+          <div class="flex items-center gap-2.5 mb-2">
+            <div class="w-9 h-9 rounded-xl bg-[#FAF7F0] text-[#2F4836] flex items-center justify-center text-xs font-extrabold shadow">
+              KK
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-[#F3E5C8]">Tips Hari Ini</p>
+              <p class="text-[10px] text-[#A8C0AC]">Kiko • Study Buddy</p>
+            </div>
+          </div>
+          <p id="daily-tip-text" class="text-xs text-[#DCE6DD] leading-relaxed">
+            Prioritaskan tugas dengan label <span class="text-[#F3B07A] font-bold">Mendesak</span> agar harimu lebih santai!
+          </p>
+        </div>
+
+        <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl border border-[#4D6E55] text-xs font-bold text-[#D6E2D7] hover:bg-[#3E5E47] hover:text-white transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span>Keluar Akun (Logout)</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
+
+    <main class="flex-1 flex flex-col min-w-0">
+
+      <header class="scenic-banner px-5 sm:px-8 pt-6 pb-5">
+        <svg class="absolute right-0 bottom-0 h-full w-1/2 opacity-35 pointer-events-none hidden md:block" viewBox="0 0 500 160" fill="none" preserveAspectRatio="none">
+          <path d="M80 160 Q180 70 310 130 T500 100 L500 160 Z" fill="#9BB89E"/>
+          <path d="M220 160 Q320 90 420 140 T500 120 L500 160 Z" fill="#779C7C"/>
+          <polygon points="360,132 385,96 410,132" fill="#D98A5C"/>
+          <polygon points="385,96 394,132 376,132" fill="#8B5E34"/>
+        </svg>
+
+        <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#4C6650] mb-1">
+              <span class="w-2 h-2 rounded-full bg-[#2F4836]"></span>
+              <span id="current-date-display">Kamis, 19 November 2026</span>
+              <span>•</span>
+              <span id="header-campus-badge" class="px-2.5 py-0.5 rounded-full bg-white/80 text-[#2F4836]">BINUS University Medan</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#243426]">
+              Selamat Datang Kembali, <span id="user-greeting-name">sweetie. pink</span>!
+            </h2>
+            <p class="text-xs sm:text-sm text-[#4F6352] mt-0.5">
+              Pantau seluruh tugas kuliah, tenggat waktu, dan pengaturan akun akademikmu hari ini.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center bg-[#FAF7F0] border border-[#D4CCB8] rounded-full p-1.5 pl-4 shadow-sm w-full sm:w-72">
+              <svg class="w-4 h-4 text-[#788579] mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="global-search-input" oninput="handleSearch(this.value)" placeholder="Cari tugas atau mata kuliah..." class="bg-transparent text-xs sm:text-sm text-[#2A362B] placeholder-[#8A968B] focus:outline-none w-full" />
+              <button onclick="handleSearch(document.getElementById('global-search-input').value)" class="btn-gradient-warm text-white text-xs font-bold px-4 py-2 rounded-full shrink-0">
+                Cari
+              </button>
+            </div>
+
+            <button onclick="setActiveNav('account')" class="flex items-center gap-2.5 bg-[#FAF7F0]/95 hover:bg-white border border-[#D4CCB8] hover:border-[#2F4836] rounded-full py-1.5 px-3.5 shadow-sm transition cursor-pointer" title="Kelola Akun & Profil Mahasiswa">
+              <div id="profile-chip-avatar" class="w-8 h-8 rounded-full bg-[#2F4836] text-[#FAF7F0] flex items-center justify-center text-xs font-extrabold">
+                SP
+              </div>
+              <div class="pr-1 text-left">
+                <p id="profile-chip-name" class="text-xs font-extrabold text-[#2A362B] leading-tight">sweetie. pink</p>
+                <p id="profile-chip-major" class="text-[10px] text-[#687569]">Sistem Informasi • Sem. 5</p>
+              </div>
+              <svg class="w-3.5 h-3.5 text-[#687569]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="header-course-strip-wrapper" class="relative z-10 mt-5 pt-4 border-t border-[#CBD5BE]/70">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4C6650]">Filter Cepat • Rak Buku Tugas (Klik Buku untuk Membuka)</span>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="setActiveNav('courses')" class="text-[11px] font-extrabold text-[#2F4836] underline hover:text-[#567D60] cursor-pointer">
+                Rak Buku Matkul →
+              </button>
+              <button type="button" id="api-status-indicator" onclick="showSyncModeTip()" class="text-[11px] font-semibold text-[#4C6650] hidden sm:flex items-center gap-1.5 cursor-pointer hover:underline">
+                <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
+                Local Mode (Demo)
+              </button>
+            </div>
+          </div>
+          <div id="course-icon-strip" class="flex items-end gap-3.5 overflow-x-auto pb-2 pt-1"></div>
+        </div>
+      </header>
+
+      <div id="workspace-main-view" class="flex-1 p-5 sm:p-7 grid grid-cols-1 2xl:grid-cols-12 gap-6 items-start">
+        <div class="2xl:col-span-8 space-y-6">
+          <div id="bento-overview-row" class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div id="overview-summary-card" class="md:col-span-7 cozy-card p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#2F4836]"></span>
+                    <h3 class="font-display text-lg font-bold text-[#2A362B]">Ringkasan Tugas Kuliah</h3>
+                  </div>
+                  <span id="completion-rate-badge" class="px-3 py-1 rounded-full bg-[#E3EDE0] text-[#2F4836] text-xs font-extrabold">
+                    0% Selesai
+                  </span>
+                </div>
+                <p class="text-xs text-[#687569] mb-4">
+                  Tetap konsisten menyelesaikan tugas sebelum tenggat waktu agar target belajarmu tercapai.
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 mb-5">
+                  <div class="bg-[#F2ECE0] rounded-2xl p-3 text-center border border-[#E5DEC9]">
+                    <p class="text-[11px] font-bold text-[#687569]">Total Tugas</p>
+                    <p id="stat-total" class="font-display text-2xl font-bold text-[#2A362B] mt-0.5">0</p>
+                  </div>
+                  <div class="bg-[#FDF2E9] rounded-2xl p-3 text-center border border-[#F3D7C1]">
+                    <p class="text-[11px] font-bold text-[#9E5B32]">Belum Selesai</p>
+                    <p id="stat-pending" class="font-display text-2xl font-bold text-[#C86D3B] mt-0.5">0</p>
+                  </div>
+                  <div class="bg-[#E5EFE4] rounded-2xl p-3 text-center border border-[#C8DEC6]">
+                    <p class="text-[11px] font-bold text-[#3B6345]">Sudah Selesai</p>
+                    <p id="stat-completed" class="font-display text-2xl font-bold text-[#2F4836] mt-0.5">0</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-[#4C5C4E] mb-1.5">
+                  <span>Progres Penyelesaian Semester</span>
+                  <span id="progress-fraction">0 / 0 Tugas</span>
+                </div>
+                <div class="w-full h-3.5 bg-[#E6DFCF] rounded-full overflow-hidden p-0.5">
+                  <div id="overall-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#2F4836] to-[#689974] transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p id="weekly-target-label" class="text-[11px] font-bold text-[#4C6650] mt-2">Target mingguan: 0 / 5 tugas selesai</p>
+              </div>
+            </div>
+
+            <div id="calendar-card" class="md:col-span-5 cozy-card p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#D98A5C]"></span>
+                    <h3 id="calendar-month-title" class="font-display text-base font-bold text-[#2A362B]">November 2026</h3>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button onclick="changeCalendarMonth(-1)" class="w-7 h-7 rounded-xl bg-[#EFE9DA] hover:bg-[#E2DAC7] text-xs font-bold text-[#2F4836] flex items-center justify-center">‹</button>
+                    <button onclick="changeCalendarMonth(1)" class="w-7 h-7 rounded-xl bg-[#EFE9DA] hover:bg-[#E2DAC7] text-xs font-bold text-[#2F4836] flex items-center justify-center">›</button>
+                  </div>
+                </div>
+                <p id="calendar-view-caption" class="hidden text-xs text-[#687569] mb-3">
+                  Klik tanggal bertitik jingga untuk menyaring daftar tugas berdasarkan deadline pada hari tersebut.
+                </p>
+
+                <div class="grid grid-cols-7 text-center text-[10px] font-extrabold text-[#7D8A7E] mb-1.5">
+                  <span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span>
+                </div>
+
+                <div id="mini-calendar-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-[#EAE3D2] flex items-center justify-between text-[11px]">
+                <span class="flex items-center gap-1.5 text-[#5E6C5F] font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#D98A5C] inline-block"></span> Ada Deadline
+                </span>
+                <button id="clear-date-filter-btn" onclick="clearDateFilter()" class="hidden text-[#2F4836] font-bold underline">
+                  Reset Tanggal
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <section class="cozy-card p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EAE2D0]">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2F4836]"></span>
+                  <h3 class="font-display text-xl font-bold text-[#2A362B]">Daftar Tugas Akademik</h3>
+                </div>
+                <p id="active-filter-caption" class="text-xs text-[#687569] mt-0.5">
+                  Menampilkan semua tugas diurutkan berdasarkan deadline terdekat
+                </p>
+              </div>
+
+              <button onclick="openTaskModal()" class="px-5 py-2.5 rounded-2xl bg-[#2F4836] hover:bg-[#233729] text-[#FAF7F0] text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2 transition shrink-0 cursor-pointer">
+                <span class="text-base">+</span>
+                <span>Tambah Tugas</span>
+              </button>
+            </div>
+
+            <div class="py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2" id="status-filter-group">
+                <button onclick="setStatusFilter('all')" data-filter="all" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#2F4836] text-[#FAF7F0] transition">
+                  Semua
+                </button>
+                <button onclick="setStatusFilter('pending')" data-filter="pending" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFE9DA] text-[#536154] hover:bg-[#E4DCC9] transition">
+                  Belum Selesai
+                </button>
+                <button onclick="setStatusFilter('completed')" data-filter="completed" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFE9DA] text-[#536154] hover:bg-[#E4DCC9] transition">
+                  Selesai ✓
+                </button>
+                <button onclick="setStatusFilter('urgent')" data-filter="urgent" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFE9DA] text-[#536154] hover:bg-[#E4DCC9] transition">
+                  Mendesak (≤ 3 Hari)
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label for="sort-select" class="text-xs font-bold text-[#687569] shrink-0">Urutkan:</label>
+                <select id="sort-select" onchange="setSortOrder(this.value)" class="px-3 py-1.5 rounded-xl bg-[#F3EDE0] border border-[#DDD4BF] text-xs font-bold text-[#2A362B] focus:outline-none focus:border-[#2F4836]">
+                  <option value="deadline-asc">Deadline Terdekat</option>
+                  <option value="deadline-desc">Deadline Terjauh</option>
+                  <option value="newest">Terbaru Ditambahkan</option>
+                  <option value="course">Nama Mata Kuliah</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="task-list-container" class="space-y-3.5 mt-2"></div>
+          </section>
+        </div>
+
+        <aside class="2xl:col-span-4 space-y-5">
+          <div class="cozy-card p-5">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-8 h-8 rounded-xl bg-[#FCE8DC] text-[#C86D3B] flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div>
+                <h3 class="font-display text-base font-bold text-[#2A362B]">Deadline Terdekat</h3>
+                <p class="text-[11px] text-[#687569]">Prioritas yang perlu segera dikerjakan</p>
+              </div>
+            </div>
+            <div id="urgent-deadlines-list" class="space-y-3"></div>
+          </div>
+
+          <div class="cozy-card p-5 flex flex-col">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-[#E4EDE2] text-[#2F4836] flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </span>
+              <div>
+                <h3 class="font-display text-base font-bold text-[#2A362B]">Catatan Cepat Kuliah</h3>
+                <p class="text-[11px] text-[#687569]">Simpan ide atau pengingat revisi dosen</p>
+              </div>
+            </div>
+
+            <div id="quick-notes-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 mb-3"></div>
+
+            <form onsubmit="addQuickNote(event)" class="flex items-center gap-2 pt-2 border-t border-[#EAE2D0]">
+              <input type="text" id="quick-note-input" placeholder="Tulis pengingat singkat..." class="flex-1 px-3.5 py-2.5 rounded-full bg-white border border-[#DCD4C0] text-xs focus:outline-none focus:border-[#2F4836]" />
+              <button type="submit" class="w-9 h-9 rounded-full bg-[#2F4836] hover:bg-[#3E5E47] text-white flex items-center justify-center text-sm shadow transition shrink-0" title="Kirim Catatan">
+                →
+              </button>
+            </form>
+          </div>
+
+          <div class="cozy-card p-5">
+            <h3 class="font-display text-base font-bold text-[#2A362B] mb-1">Distribusi Mata Kuliah</h3>
+            <p class="text-[11px] text-[#687569] mb-4">Jumlah tugas aktif per mata kuliah semester ini</p>
+            <div id="course-stats-list" class="space-y-3"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="account-view" class="hidden flex-1 p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-[#2A362B]">Akun & Profil Mahasiswa</h2>
+            <p class="text-xs sm:text-sm text-[#687569]">Kelola identitas akademik, kustomisasi avatar karakter, keamanan kata sandi, dan target belajarmu.</p>
+          </div>
+          <button onclick="setActiveNav('dashboard')" class="px-4 py-2.5 rounded-2xl bg-[#FAF7F0] hover:bg-white border border-[#D4CCB8] text-xs font-bold text-[#2F4836] flex items-center gap-2 w-fit shadow-2xs transition cursor-pointer">
+            <span>←</span>
+            <span>Kembali ke Dashboard Tugas</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <div class="xl:col-span-5 space-y-5">
+            <div class="cozy-card overflow-hidden border-2 border-[#D7CEB6]">
+              <div class="bg-[#2F4836] text-[#FAF7F0] px-6 py-4 flex items-center justify-between relative overflow-hidden">
+                <div class="flex items-center gap-2.5 relative z-10">
+                  <svg class="w-5 h-5 text-[#D8E8C8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                  <div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-[#C8D6C9] font-bold">Kartu Identitas Mahasiswa</p>
+                    <p class="font-display text-base font-bold text-white">Studee Academic Pass</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#3E5E47] border border-[#5C8568] text-[10px] font-extrabold text-[#F5E3C6] relative z-10">
+                  AKTIF
+                </span>
+              </div>
+
+              <div class="p-6 bg-gradient-to-b from-[#FAF7F0] to-[#F3EDE0]">
+                <div class="flex items-center gap-4 mb-5">
+                  <div id="id-card-avatar" class="w-20 h-20 rounded-[24px] bg-[#E5DEC9] border-2 border-[#C7BEA6] overflow-hidden flex items-center justify-center shadow-inner shrink-0"></div>
+                  <div class="min-w-0">
+                    <span id="id-card-level-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E3EDE0] text-[#2F4836] text-[10px] font-extrabold mb-1">
+                      Cozy Scholar • Lv. 1
+                    </span>
+                    <h3 id="id-card-name" class="font-display text-xl font-bold text-[#2A362B] truncate">sweetie. pink</h3>
+                    <p id="id-card-email" class="text-xs text-[#687569] truncate">sweetie.pink@binus.ac.id</p>
+                  </div>
+                </div>
+
+                <div class="bg-white/80 border border-[#E5DEC9] rounded-2xl p-3.5 mb-5 text-xs text-[#4A594B] italic">
+                  "<span id="id-card-bio">Fokus menyelesaikan tugas tepat waktu sambil menikmati secangkir matcha hangat.</span>"
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white/75 rounded-2xl p-3 border border-[#E6DFCC]">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#7D8A7E]">NIM / ID Mahasiswa</p>
+                    <p id="id-card-nim" class="font-extrabold text-[#2A362B] mt-0.5">2602148910</p>
+                  </div>
+                  <div class="bg-white/75 rounded-2xl p-3 border border-[#E6DFCC]">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#7D8A7E]">Universitas</p>
+                    <p id="id-card-university" class="font-extrabold text-[#2A362B] mt-0.5 truncate">BINUS University Medan</p>
+                  </div>
+                  <div class="bg-white/75 rounded-2xl p-3 border border-[#E6DFCC]">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#7D8A7E]">Program Studi</p>
+                    <p id="id-card-major" class="font-extrabold text-[#2A362B] mt-0.5 truncate">Sistem Informasi</p>
+                  </div>
+                  <div class="bg-white/75 rounded-2xl p-3 border border-[#E6DFCC]">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#7D8A7E]">Semester Aktif</p>
+                    <p id="id-card-semester" class="font-extrabold text-[#2A362B] mt-0.5">Semester 5</p>
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-[#E2DAC7]">
+                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                    <span class="text-[#4C5C4E]">Pencapaian Tugas Selesai</span>
+                    <span id="id-card-task-ratio" class="text-[#2F4836]">0 / 0 Tugas</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-[#E2DAC7] rounded-full overflow-hidden">
+                    <div id="id-card-progress-bar" class="h-full bg-[#2F4836] rounded-full transition-all duration-500" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cozy-card p-6 space-y-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#2F4836]"></span>
+                <div>
+                  <h3 class="font-display text-base font-bold text-[#2A362B]">Preferensi Belajar & Pengingat</h3>
+                  <p class="text-[11px] text-[#687569]">Sesuaikan pengalaman penggunaan Studee</p>
+                </div>
+              </div>
+
+              <div class="space-y-3 pt-1">
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F3EDE0] border border-[#E5DEC9]">
+                  <div>
+                    <p class="text-xs font-extrabold text-[#2A362B]">Pengingat Deadline Otomatis (H-3)</p>
+                    <p class="text-[11px] text-[#687569]">Tandai tugas dengan lencana Mendesak secara otomatis</p>
+                  </div>
+                  <input type="checkbox" id="pref-auto-urgent" onchange="savePreferences()" checked class="w-4 h-4 accent-[#2F4836] cursor-pointer" />
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F3EDE0] border border-[#E5DEC9]">
+                  <div>
+                    <p class="text-xs font-extrabold text-[#2A362B]">Target Penyelesaian Mingguan</p>
+                    <p class="text-[11px] text-[#687569]">Jumlah tugas yang ditargetkan selesai tiap pekan</p>
+                  </div>
+                  <select id="pref-weekly-target" onchange="savePreferences()" class="px-3 py-1.5 rounded-xl bg-white border border-[#DCD4C0] text-xs font-bold text-[#2A362B]">
+                    <option value="3">3 Tugas / Minggu</option>
+                    <option value="5" selected>5 Tugas / Minggu</option>
+                    <option value="8">8 Tugas / Minggu</option>
+                    <option value="10">10 Tugas / Minggu</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xl:col-span-7 space-y-6">
+            <div class="cozy-card p-6">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-[#EAE2D0]">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-xl bg-[#E3EDE0] text-[#2F4836] flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </span>
+                  <div>
+                    <h3 class="font-display text-lg font-bold text-[#2A362B]">Edit Profil Mahasiswa</h3>
+                    <p id="profile-sync-subtitle" class="text-xs text-[#687569]">Local Storage • Perbarui data diri & kustomisasi karakter</p>
+                  </div>
+                </div>
+              </div>
+
+              <form onsubmit="handleUpdateProfile(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-2">Studio Kustomisasi Avatar Karakter</label>
+                  <div id="profile-avatar-grid" class="bg-[#F6F1E6] border border-[#DCD4C0] rounded-2xl p-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Nama Lengkap *</label>
+                    <input type="text" id="edit-profile-name" required class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">NIM / ID Mahasiswa *</label>
+                    <input type="text" id="edit-profile-nim" required class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Universitas</label>
+                    <input type="text" id="edit-profile-university" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Program Studi</label>
+                    <input type="text" id="edit-profile-major" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Semester</label>
+                    <select id="edit-profile-semester" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm font-medium focus:outline-none focus:border-[#2F4836]">
+                      <option value="Semester 1">Semester 1</option>
+                      <option value="Semester 2">Semester 2</option>
+                      <option value="Semester 3">Semester 3</option>
+                      <option value="Semester 4">Semester 4</option>
+                      <option value="Semester 5">Semester 5</option>
+                      <option value="Semester 6">Semester 6</option>
+                      <option value="Semester 7">Semester 7</option>
+                      <option value="Semester 8">Semester 8</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Email Kampus</label>
+                  <input type="email" id="edit-profile-email" required class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Bio / Motto Belajar Singkat</label>
+                  <textarea id="edit-profile-bio" rows="2" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]"></textarea>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                  <button type="submit" class="px-6 py-2.5 rounded-2xl bg-[#2F4836] hover:bg-[#233729] text-[#FAF7F0] text-xs font-bold shadow-md transition cursor-pointer">
+                    Simpan Perubahan Profil
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="cozy-card p-6">
+              <div class="flex items-center gap-2.5 pb-4 mb-5 border-b border-[#EAE2D0]">
+                <span class="w-9 h-9 rounded-xl bg-[#FCE8DC] text-[#C86D3B] flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-[#2A362B]">Keamanan & Ubah Kata Sandi</h3>
+                  <p id="password-sync-subtitle" class="text-xs text-[#687569]">Local Storage • Jaga keamanan akun akademikmu</p>
+                </div>
+              </div>
+
+              <form onsubmit="handleChangePassword(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Sandi Saat Ini *</label>
+                    <input type="password" id="pwd-current" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Sandi Baru *</label>
+                    <input type="password" id="pwd-new" required minlength="6" placeholder="Min. 6 karakter" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Konfirmasi Sandi *</label>
+                    <input type="password" id="pwd-confirm" required minlength="6" placeholder="Ulangi sandi baru" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <span class="text-[11px] text-[#687569]">Sandi demo bawaan: <code class="bg-[#EFE9DA] px-1.5 py-0.5 rounded font-bold">studee2026</code></span>
+                  <button type="submit" class="px-5 py-2.5 rounded-2xl bg-[#8B5E34] hover:bg-[#6E4723] text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                    Perbarui Kata Sandi
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="cozy-card p-6 border-[#EBCBC7] bg-[#FDF9F8]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h4 class="font-display text-base font-bold text-[#8F3535]">Zona Sesi & Penghapusan Akun</h4>
+                  <p class="text-xs text-[#687569] mt-0.5">Keluar dari sesi saat ini atau hapus akun beserta seluruh data lokal dari perangkat ini.</p>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <button onclick="handleLogout()" class="px-4 py-2.5 rounded-2xl bg-[#EFE9DA] hover:bg-[#E2DAC7] text-[#2A362B] text-xs font-bold transition cursor-pointer">
+                    Keluar Sesi
+                  </button>
+                  <button onclick="openDeleteAccountModal()" class="px-4 py-2.5 rounded-2xl bg-[#FCE8E6] hover:bg-[#F7D2CE] text-[#C94A4A] text-xs font-bold transition cursor-pointer">
+                    Hapus Akun
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="courses-view" class="hidden flex-1 p-5 sm:p-7 space-y-6">
+        <div class="cozy-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#2F4836]"></span>
+              <h2 class="font-display text-2xl font-bold text-[#2A362B]">Rak Buku Mata Kuliah</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-[#687569] mt-1">
+              Klik pada salah satu sampul buku mata kuliah di bawah untuk membukanya dan melihat ringkasan materi serta daftar tugas di dalamnya.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" onclick="setActiveNav('dashboard')" class="px-4 py-2.5 rounded-2xl bg-[#EFE9DA] hover:bg-[#E2DAC7] text-xs font-bold text-[#2F4836] transition cursor-pointer">
+              ← Dashboard Utama
+            </button>
+            <button type="button" onclick="openCourseModal()" class="px-4 py-2.5 rounded-2xl bg-[#E3EDE0] hover:bg-[#D2E3CF] border border-[#C2D8BE] text-xs font-bold text-[#2F4836] shadow-sm transition cursor-pointer">
+              + Tambah Matkul
+            </button>
+            <button type="button" onclick="openTaskModal()" class="px-4 py-2.5 rounded-2xl bg-[#2F4836] hover:bg-[#233729] text-xs font-bold text-[#FAF7F0] shadow-sm transition cursor-pointer">
+              + Tugas Baru
+            </button>
+          </div>
+        </div>
+
+        <div class="cozy-card p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 id="bookshelf-semester-title" class="font-display text-lg font-bold text-[#2A362B]">Koleksi Buku Semester 5</h3>
+              <p class="text-xs text-[#687569]">Sentuh atau klik buku untuk membuka halaman tugas</p>
+            </div>
+            <span id="bookshelf-course-count" class="px-3.5 py-1.5 rounded-full bg-[#E3EDE0] text-[#2F4836] text-xs font-extrabold">
+              5 Mata Kuliah Aktif
+            </span>
+          </div>
+
+          <div id="course-bookshelf-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-7"></div>
+
+          <div class="mt-8 h-4 rounded-2xl bg-gradient-to-b from-[#9C6B3E] to-[#764C27] border border-[#B68454] shadow-md"></div>
+        </div>
+
+        <div class="cozy-card p-6 bg-gradient-to-r from-[#F3EDE0] to-[#FAF7F0] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 flex items-center gap-4">
+            <div class="flex flex-col gap-1.5 shrink-0 w-24">
+              <div class="h-4 rounded-r-lg rounded-l-sm bg-[#3B6998] border-l-4 border-[#27496D] shadow-xs"></div>
+              <div class="h-5 rounded-r-lg rounded-l-sm bg-[#C86D3B] border-l-4 border-[#964D25] shadow-xs ml-2"></div>
+              <div class="h-4 rounded-r-lg rounded-l-sm bg-[#6E5494] border-l-4 border-[#4C3869] shadow-xs"></div>
+              <div class="h-5 rounded-r-lg rounded-l-sm bg-[#3B6E4C] border-l-4 border-[#264A32] shadow-xs ml-1"></div>
+            </div>
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#567D60]">Study Library Tip</span>
+              <h4 class="font-display text-lg font-bold text-[#2A362B] mt-0.5">Kelola Tugas Per Buku Matkul</h4>
+              <p class="text-xs text-[#687569] mt-1 leading-relaxed">
+                Setiap buku menyimpan informasi dosen pengampu, kode SKS, dan daftar tugas yang dapat langsung ditandai selesai.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3" id="bookshelf-quick-highlights"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="open-book-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#1C281F]/65 backdrop-blur-xs open-book-stage" onclick="if(event.target === this) closeOpenBookModal()">
+    <div id="open-book-container" class="w-full max-w-4xl animate-book-open">
+      <div id="open-book-cover-frame" class="p-2.5 sm:p-3.5 rounded-[28px] shadow-2xl border-2 border-[#B68454]" style="background-color: #2F4836;">
+        <div class="grid grid-cols-1 md:grid-cols-2 rounded-[20px] overflow-hidden border border-[#D8CEB8] relative">
+          <div class="hidden md:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-6 bg-gradient-to-r from-transparent via-[#2A362B]/15 to-transparent pointer-events-none z-20"></div>
+
+          <div class="book-paper-left animate-left-page p-6 sm:p-7 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#DFD6C1] relative">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span id="book-modal-code" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#E3EDE0] text-[#2F4836]">
+                  ISYS6169 • 4 SKS
+                </span>
+                <span class="text-[11px] font-bold text-[#7D8A7E]">Halaman 01</span>
+              </div>
+
+              <div id="book-modal-emblem-box" class="rounded-2xl p-5 mb-5 text-white shadow-md relative overflow-hidden" style="background: linear-gradient(135deg, #2F4836 0%, #4A6E53 100%);">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center font-display text-sm font-extrabold tracking-wider shrink-0">
+                    <span id="book-modal-icon">ISAD</span>
+                  </div>
+                  <div>
+                    <p class="text-[10px] uppercase tracking-widest text-white/80 font-bold">Mata Kuliah Aktif</p>
+                    <h3 id="book-modal-title" class="font-display text-lg sm:text-xl font-bold leading-snug text-white">
+                      Information Systems Analysis & Design
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/80 border border-[#E5DEC9]">
+                  <span class="text-[#687569] font-semibold">Dosen Pengampu</span>
+                  <span id="book-modal-lecturer" class="font-extrabold text-[#2A362B]">Dr. Clara Wijaya, M.Kom.</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/80 border border-[#E5DEC9]">
+                  <span class="text-[#687569] font-semibold">Jadwal / Tenggat</span>
+                  <span id="book-modal-schedule" class="font-extrabold text-[#2A362B]">Senin, 09:20 - 11:00 WIB</span>
+                </div>
+                <div class="p-3 rounded-xl bg-white/80 border border-[#E5DEC9]">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[#7D8A7E] mb-1">Ringkasan Silabus</p>
+                  <p id="book-modal-desc" class="text-[#4A594B] leading-relaxed">
+                    Pemodelan kebutuhan sistem informasi, diagram UML, perancangan basis data, dan spesifikasi antarmuka pengguna.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[#E2DAC7]">
+              <div class="flex justify-between text-xs font-extrabold text-[#2A362B] mb-1.5">
+                <span>Progres Buku Ini</span>
+                <span id="book-modal-progress-text">0 / 0 Tugas Selesai</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#E2DAC7] rounded-full overflow-hidden">
+                <div id="book-modal-progress-bar" class="h-full bg-[#2F4836] rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div id="book-modal-course-actions" class="mt-4 flex items-center gap-2">
+                <button type="button" onclick="editOpenedCourseBook()" class="flex-1 py-2 px-3 rounded-xl bg-[#EFE9DA] hover:bg-[#E2DAC7] text-[#2A362B] text-xs font-bold transition cursor-pointer">
+                  Edit Matkul
+                </button>
+                <button type="button" onclick="openDeleteCourseModal()" class="py-2 px-3 rounded-xl bg-[#FCE8E6] hover:bg-[#F7D2CE] text-[#C94A4A] text-xs font-bold transition cursor-pointer">
+                  Hapus Matkul
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-paper-right p-6 sm:p-7 flex flex-col justify-between max-h-[82vh] overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D8A7E]">Halaman 02 • Daftar Tugas</span>
+                  <h4 class="font-display text-lg font-bold text-[#2A362B]">Catatan & Tugas Mata Kuliah</h4>
+                </div>
+                <button type="button" onclick="closeOpenBookModal()" class="w-8 h-8 rounded-full bg-[#EFE9DA] hover:bg-[#E2DAC7] text-[#2A362B] font-bold text-xs flex items-center justify-center transition cursor-pointer" title="Tutup Buku">
+                  ✕
+                </button>
+              </div>
+
+              <div id="book-modal-tasks-list" class="space-y-2.5"></div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[#E2DAC7] flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="closeOpenBookModal()" class="px-4 py-2 rounded-xl bg-[#EFE9DA] hover:bg-[#E2DAC7] text-xs font-bold text-[#4E5C4F] transition cursor-pointer">
+                Tutup Buku
+              </button>
+              <button type="button" id="book-modal-add-task-btn" class="px-4 py-2 rounded-xl bg-[#2F4836] hover:bg-[#233729] text-xs font-bold text-[#FAF7F0] shadow-sm transition cursor-pointer">
+                + Tambah Tugas di Buku Ini
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="task-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1E2B21]/50 backdrop-blur-xs">
+    <div class="bg-[#FAF7F0] border-2 border-[#DFD7C2] rounded-[26px] w-full max-w-lg shadow-2xl overflow-hidden">
+      <div class="bg-[#2F4836] text-[#FAF7F0] px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#3E5E47] text-[#FAF7F0] flex items-center justify-center text-xs font-extrabold" id="modal-icon">NEW</span>
+          <div>
+            <h3 id="modal-title" class="font-display text-lg font-bold">Tambah Tugas Baru</h3>
+            <p id="modal-subtitle" class="text-[11px] text-[#C8D6C9]">Simpan tugas ke database</p>
+          </div>
+        </div>
+        <button onclick="closeTaskModal()" class="w-8 h-8 rounded-full bg-[#3E5E47] hover:bg-[#4D7358] text-white flex items-center justify-center text-sm font-bold">
+          ✕
+        </button>
+      </div>
+
+      <form id="task-form" onsubmit="handleSaveTask(event)" class="p-6 space-y-4">
+        <input type="hidden" id="task-id" />
+
+        <div>
+          <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Nama Tugas *</label>
+          <input type="text" id="task-title" required placeholder="Contoh: Membuat Use Case Diagram & Sequence Diagram" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836] focus:ring-2 focus:ring-[#2F4836]/15" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Mata Kuliah *</label>
+            <select id="task-course" required class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm font-medium focus:outline-none focus:border-[#2F4836]"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Prioritas</label>
+            <select id="task-priority" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm font-medium focus:outline-none focus:border-[#2F4836]">
+              <option value="Tinggi">Tinggi (Mendesak)</option>
+              <option value="Sedang" selected>Sedang (Normal)</option>
+              <option value="Rendah">Rendah (Santai)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Tanggal Deadline *</label>
+            <input type="date" id="task-date" required class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Jam Pengumpulan</label>
+            <input type="time" id="task-time" value="23:59" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Deskripsi / Catatan Tugas</label>
+          <textarea id="task-desc" rows="3" placeholder="Tuliskan detail instruksi, format file (PDF/ZIP), atau link pengumpulan e-learning..." class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeTaskModal()" class="px-5 py-2.5 rounded-2xl bg-[#EFE9DA] hover:bg-[#E4DCC9] text-[#4E5C4F] text-xs font-bold transition">
+            Batal
+          </button>
+          <button type="submit" id="modal-save-btn" class="px-6 py-2.5 rounded-2xl bg-[#2F4836] hover:bg-[#233729] text-[#FAF7F0] text-xs font-bold shadow-md transition">
+            Simpan Tugas
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1E2B21]/50 backdrop-blur-xs">
+    <div class="bg-[#FAF7F0] border-2 border-[#DFD7C2] rounded-[24px] w-full max-w-sm p-6 shadow-2xl text-center">
+      <div class="w-14 h-14 rounded-2xl bg-[#FCE8E6] text-[#C94A4A] flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      </div>
+      <h3 class="font-display text-xl font-bold text-[#2A362B] mb-1">Hapus Tugas Ini?</h3>
+      <p class="text-xs text-[#687569] leading-relaxed mb-5">
+        Tugas <span id="delete-task-name" class="font-bold text-[#2A362B]">"..."</span> akan dihapus secara permanen dari database.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-2xl bg-[#EFE9DA] hover:bg-[#E4DCC9] text-[#4E5C4F] text-xs font-bold transition">
+          Batal
+        </button>
+        <button onclick="confirmDeleteTask()" class="flex-1 py-2.5 rounded-2xl bg-[#C94A4A] hover:bg-[#B23B3B] text-white text-xs font-bold shadow-md transition">
+          Ya, Hapus Tugas
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="course-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1E2B21]/50 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-[#FAF7F0] border-2 border-[#DFD7C2] rounded-[26px] w-full max-w-lg shadow-2xl overflow-hidden my-6">
+      <div class="bg-[#2F4836] text-[#FAF7F0] px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#3E5E47] text-[#FAF7F0] flex items-center justify-center text-xs font-extrabold" id="course-modal-badge">BOOK</span>
+          <div>
+            <h3 id="course-modal-title" class="font-display text-lg font-bold">Tambah Mata Kuliah Baru</h3>
+            <p id="course-modal-subtitle" class="text-[11px] text-[#C8D6C9]">Buat buku hardcover baru di rak kuliahmu</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCourseModal()" class="w-8 h-8 rounded-full bg-[#3E5E47] hover:bg-[#4D7358] text-white flex items-center justify-center text-sm font-bold">
+          ✕
+        </button>
+      </div>
+
+      <form id="course-form" onsubmit="handleSaveCourse(event)" class="p-6 space-y-4">
+        <input type="hidden" id="course-id" />
+
+        <div>
+          <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Nama Mata Kuliah *</label>
+          <input type="text" id="course-name" required placeholder="Contoh: Basis Data & Pemodelan SQL" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Nama Singkat</label>
+            <input type="text" id="course-short" placeholder="Basis Data" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Kode Matkul *</label>
+            <input type="text" id="course-code" required placeholder="COMP6123" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">SKS & Ikon</label>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" id="course-sks" min="1" max="8" value="3" required class="w-full px-3 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+              <input type="text" id="course-icon" maxlength="4" placeholder="DB" class="w-full px-3 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm uppercase focus:outline-none focus:border-[#2F4836]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Dosen Pengampu</label>
+            <input type="text" id="course-lecturer" placeholder="Dr. Andi Putra, M.Kom." class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Jadwal Kuliah</label>
+            <input type="text" id="course-schedule" placeholder="Kamis, 09:20 - 11:00 WIB" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Warna Sampul Buku</label>
+          <div id="course-theme-picker" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-[#3E4D3F] uppercase tracking-wider mb-1.5">Ringkasan Silabus</label>
+          <textarea id="course-desc" rows="2" placeholder="Catatan singkat materi perkuliahan..." class="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#DCD4C0] text-sm focus:outline-none focus:border-[#2F4836]"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeCourseModal()" class="px-5 py-2.5 rounded-2xl bg-[#EFE9DA] hover:bg-[#E4DCC9] text-[#4E5C4F] text-xs font-bold transition">
+            Batal
+          </button>
+          <button type="submit" id="course-save-btn" class="px-6 py-2.5 rounded-2xl bg-[#2F4836] hover:bg-[#233729] text-[#FAF7F0] text-xs font-bold shadow-md transition">
+            Simpan Mata Kuliah
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="delete-course-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1E2B21]/50 backdrop-blur-xs">
+    <div class="bg-[#FAF7F0] border-2 border-[#DFD7C2] rounded-[24px] w-full max-w-sm p-6 shadow-2xl text-center">
+      <div class="w-14 h-14 rounded-2xl bg-[#FCE8E6] text-[#C94A4A] flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      </div>
+      <h3 class="font-display text-xl font-bold text-[#2A362B] mb-1">Hapus Mata Kuliah?</h3>
+      <p class="text-xs text-[#687569] leading-relaxed mb-5">
+        Buku mata kuliah <span id="delete-course-name" class="font-bold text-[#2A362B]">"..."</span> beserta seluruh tugas di dalamnya akan dihapus secara permanen.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" onclick="closeDeleteCourseModal()" class="flex-1 py-2.5 rounded-2xl bg-[#EFE9DA] hover:bg-[#E4DCC9] text-[#4E5C4F] text-xs font-bold transition">
+          Batal
+        </button>
+        <button type="button" onclick="confirmDeleteCourse()" class="flex-1 py-2.5 rounded-2xl bg-[#C94A4A] hover:bg-[#B23B3B] text-white text-xs font-bold shadow-md transition">
+          Ya, Hapus Matkul
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="delete-account-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1E2B21]/50 backdrop-blur-xs">
+    <div class="bg-[#FAF7F0] border-2 border-[#DFD7C2] rounded-[24px] w-full max-w-sm p-6 shadow-2xl text-center">
+      <div class="w-14 h-14 rounded-2xl bg-[#FCE8E6] text-[#C94A4A] flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3 class="font-display text-xl font-bold text-[#2A362B] mb-1">Hapus Akun Mahasiswa?</h3>
+      <p class="text-xs text-[#687569] leading-relaxed mb-4">
+        Akun <span id="delete-account-email" class="font-bold text-[#2A362B]">...</span> dan seluruh data akademiknya akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.
+      </p>
+      <div id="delete-account-pwd-group" class="hidden mb-4 text-left">
+        <label class="block text-[10px] font-extrabold text-[#445245] uppercase tracking-wider mb-1">Konfirmasi Kata Sandi Akun</label>
+        <input type="password" id="delete-account-password" placeholder="Masukkan kata sandi saat ini" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DCD4C0] text-xs focus:outline-none focus:border-[#C94A4A]" />
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeDeleteAccountModal()" class="flex-1 py-2.5 rounded-2xl bg-[#EFE9DA] hover:bg-[#E4DCC9] text-[#4E5C4F] text-xs font-bold transition">
+          Batal
+        </button>
+        <button onclick="confirmDeleteAccount()" class="flex-1 py-2.5 rounded-2xl bg-[#C94A4A] hover:bg-[#B23B3B] text-white text-xs font-bold shadow-md transition">
+          Ya, Hapus Akun
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" style="z-index: 99999;" class="fixed bottom-5 right-5 z-[99999] flex flex-col gap-2.5 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-service.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
